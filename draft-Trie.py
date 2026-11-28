@@ -2,39 +2,48 @@
 class NoTrie:
     def __init__(self):
         self.filhos = {}
-        self.eh_fim_de_palavra = False #atributo pra identificar o nó filho
-        self.contador = 0 
+        self.eh_fim_de_palavra = False #atributo pra identificar uma palavra termina neste nó
 
 
 class Trie:
     def __init__(self):
-        raiz = NoTrie()
-        self.atual = raiz
+        self.raiz = NoTrie()
+
+    def inserir(self, palavra):
+
+        #começa na raiz (variável local atual)
+        #loop até as letras da palavra acabarem 
+            #se repete para cada letra da palavra
+
+            #busca o prox char no dicionário de ponteiros
+                #se encontrar o char 
+                    #avança para o prox nó (atual = prox nó)      
+                #se não
+                    #criar um nó novo e guardá-lo no dicionário
+                    #avança para o nó novo (atual = nó novo)
+
+        #quando as letras acabam
+            #marca atual.eh_fim_de_palavra como True
 
 
-    #a cada char novo adicionado a arvore arrumar os ponteiros para os proximos nós
-    #colocar a palavra inteira apenas como filho
-    def inserir():
-        #busca o nó com o ultimo char da palavra que queremos inserir
+    #algoritmo p percorrer as árvores que sobraram: pre-ordem
+    def buscar(self, pedaco_palavra):
 
-        #vê se tem o atributo self.eh_fim_de_palavra
+        #loop: descer até o nó do último char do pedaço de palavra
+            #começa na raiz
 
-        #busca o prox char no dicionário de ponteiros
-        #se tiver avança para o prox nó (self.atual = prox nó)
-        #se não adiciona o prox char no dicionário de ponteiros
-            #adiciona o resto da palavra nos nós
-            #adiciona o prox char no dicionário de ponteiros
-            #se for o  ultimo char
-                #adiciona self.eh_fim_de_palavra
-                #adiciona a palavra inteira como nó filho
+            #verifica se tem o char nos ponteiros do nó atual
+                #se tem avança para o nó do char
+                #se não contém então o pedaço da palavra não existe e devolve lista vazia
 
-    #Encontra o nó do ultimo char
-    #percorre cada uma das arvores que sobrou e guarda cada uma em uma lista de sugestões
-    #algoritmo p percorrer as árvores que sobraram: pre-ordem (tanto faz)
-    def buscar(self, palavra):
-        #verifica se tem o char nos ponteiros da raiz
-            #se tem avança para o nó do char
-            #se o nó tem o atributo self.eh_fim_de_palavra então percorre todas as árvores em pre-ordem
-                #cada arvore é o resto de palavra entao cada arvore é um elemento dentro da lista de sugestões.
 
-        #"raiz" passa a ser o nó filho (nó atual) e fazemos a verificação dnv recurssivamente
+        # recurssão: a partir do nó onde a descida parou
+            
+            #cada chamada da função recebe o nó e a palavra formada até ali
+            #percorre todas as árvores em pre-ordem
+                #cada nó com a flag (self.eh_fim_de_palavra verdadeira,
+                #com a palavra formada pelo prefixo 
+                #mais as letras do caminho é um elemento dentro da lista de sugestões.
+
+
+
