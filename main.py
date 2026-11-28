@@ -1,4 +1,4 @@
-from trie import Trie
+from Trie import Trie
 from persistencia import carregar, adicionar
 
 

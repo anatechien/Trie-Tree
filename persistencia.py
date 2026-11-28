@@ -1,8 +1,8 @@
 import os
 
-from trie import normalizar
+from Trie import normalizar
 
-CAMINHO_PADRAO = "dicionario.txt"
+CAMINHO_PADRAO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dicionario.txt")
 
 
 def carregar(trie, caminho=CAMINHO_PADRAO):
