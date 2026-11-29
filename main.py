@@ -1,7 +1,6 @@
 from Trie import Trie
 from persistencia import carregar, adicionar
 
-
 def main():
     trie = Trie()
     carregar(trie)
@@ -24,6 +23,12 @@ def main():
                     print(sugestao)
             else:
                 print("Nenhuma sugestão encontrada.")
+                resposta = input("Deseja cadastrar? (s/n): ").strip().lower()
+                if resposta in ("s", "sim"):
+                    if adicionar(trie, prefixo):
+                        print("Palavra cadastrada.")
+                    else:
+                        print("Palavra já cadastrada ou inválida.")
         elif opcao == "2":
             palavra = input("Digite a nova palavra: ")
             if adicionar(trie, palavra):
