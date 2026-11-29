@@ -47,3 +47,17 @@ class Trie:
 
 
 
+    #método pra percorrer a subárvore em pré-ordem e coleta as palavras
+    def _coletar(self, no, palavra_atual, sugestoes):
+        #recebe o nó atual, a palavra formada até ele (prefixo + letras do caminho)
+        #e a lista de sugestões, que é a mesma em todas as chamadas
+
+        #pré-ordem: primeiro o nó atual, depois os filhos (ordem de inserção)
+            #se o nó tem a flag self.eh_fim_de_palavra true
+                #adiciona palavra_atual na lista de sugestões
+
+        #para cada letra e filho no dicionário de ponteiros do nó
+            #chama _coletar recursivamente com o filho, 
+            #palavra_atual + a letra e a mesma lista de sugestões
+
+        #Se o nó não tem filhos o laço não executa
